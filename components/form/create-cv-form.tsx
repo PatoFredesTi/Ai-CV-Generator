@@ -105,7 +105,7 @@ function persistCv(cv: CVData) {
   const count = Number(window.localStorage.getItem(COUNT_KEY));
   window.localStorage.setItem(
     COUNT_KEY,
-    String(Number.isFinite(count) && count > 0 ? count + 1 : 129),
+    String(Number.isFinite(count) && count > 0 ? count + 1 : 1),
   );
   window.dispatchEvent(new Event("cv-generated"));
 }

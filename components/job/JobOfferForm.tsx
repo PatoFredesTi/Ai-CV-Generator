@@ -94,6 +94,7 @@ export function JobOfferForm() {
             <Textarea
               id="jobOffer"
               className="min-h-[320px]"
+              maxLength={20_000}
               value={rawText}
               onChange={(event) => setRawText(event.target.value)}
               placeholder="Pega aqui la oferta laboral..."

@@ -1,9 +1,20 @@
 import { cvDataSchema } from "@/lib/cv/schema";
 import { jobAnalysisSchema, jobRequirementsSchema } from "@/lib/job/schema";
 import { calculateCVScore } from "@/lib/scoring/calculate-score";
+import {
+  type JsonBody,
+  payloadTooLargeResponse,
+  readJsonBody,
+} from "@/lib/api/read-json-body";
 
 export async function POST(request: Request) {
-  const body = await request.json().catch(() => null);
+  let body: JsonBody;
+  try {
+    body = await readJsonBody(request);
+  } catch {
+    return payloadTooLargeResponse();
+  }
+
   const parsedCv = cvDataSchema.safeParse(body?.cv);
   const parsedAnalysis = jobAnalysisSchema.safeParse(body?.jobAnalysis);
   const parsedRequirements = jobRequirementsSchema.safeParse(body?.requirements);

@@ -2,9 +2,21 @@ import {
   improveExperienceInputSchema,
   improveExperienceWriting,
 } from "@/lib/ai/improve-experience";
+import { rateLimitRequest } from "@/lib/rate-limit";
+import {
+  type JsonBody,
+  payloadTooLargeResponse,
+  readJsonBody,
+} from "@/lib/api/read-json-body";
 
 export async function POST(request: Request) {
-  const body = await request.json().catch(() => null);
+  let body: JsonBody;
+  try {
+    body = await readJsonBody(request);
+  } catch {
+    return payloadTooLargeResponse();
+  }
+
   const parsed = improveExperienceInputSchema.safeParse(body);
 
   if (!parsed.success) {
@@ -15,6 +27,11 @@ export async function POST(request: Request) {
       },
       { status: 400 },
     );
+  }
+
+  const limited = await rateLimitRequest(request, "improve-experience");
+  if (limited) {
+    return limited;
   }
 
   try {

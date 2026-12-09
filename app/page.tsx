@@ -65,13 +65,13 @@ export default function HomePage() {
                 <GeneratedCounter />
               </p>
               <p className="text-xs uppercase tracking-[0.12em] text-muted-foreground">
-                CVs
+                Tus CVs
               </p>
             </div>
             <div className="px-4 py-4">
-              <p className="text-2xl font-semibold text-slate-950">100</p>
+              <p className="text-2xl font-semibold text-slate-950">1-100</p>
               <p className="text-xs uppercase tracking-[0.12em] text-muted-foreground">
-                Score
+                Score match
               </p>
             </div>
             <div className="px-4 py-4">

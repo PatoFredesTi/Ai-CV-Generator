@@ -1,9 +1,20 @@
 import { adaptedCvSchema } from "@/lib/cv/adapted-schema";
 import { renderLatex } from "@/lib/latex/render-latex";
 import { latexTemplateIdSchema } from "@/lib/latex/schema";
+import {
+  type JsonBody,
+  payloadTooLargeResponse,
+  readJsonBody,
+} from "@/lib/api/read-json-body";
 
 export async function POST(request: Request) {
-  const body = await request.json().catch(() => null);
+  let body: JsonBody;
+  try {
+    body = await readJsonBody(request);
+  } catch {
+    return payloadTooLargeResponse();
+  }
+
   const parsedCv = adaptedCvSchema.safeParse(body?.cv);
   const parsedTemplate = latexTemplateIdSchema.safeParse(
     body?.templateId ?? "ats-modern",

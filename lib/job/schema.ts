@@ -51,7 +51,8 @@ export const jobOfferInputSchema = z.object({
   rawText: z
     .string()
     .trim()
-    .min(100, "Pega una oferta laboral de al menos 100 caracteres."),
+    .min(100, "Pega una oferta laboral de al menos 100 caracteres.")
+    .max(20_000, "La oferta laboral no puede superar los 20.000 caracteres."),
   targetLanguage: targetLanguageSchema.default("es"),
 });
 

@@ -1,4 +1,4 @@
-import OpenAI from "openai";
+import { getOpenAIClient } from "@/lib/ai/client";
 import { z } from "zod";
 
 export const improveExperienceModeSchema = z.enum(["fast", "polish"]);
@@ -306,9 +306,7 @@ export async function improveExperienceWriting(
     return demoImprove(parsed);
   }
 
-  const client = new OpenAI({
-    apiKey: process.env.OPENAI_API_KEY,
-  });
+  const client = getOpenAIClient();
   const model = selectModel(parsed.mode);
 
   const completion = await client.chat.completions.create({

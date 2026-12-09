@@ -102,6 +102,8 @@ Sin `OPENAI_API_KEY`, el analisis de oferta, la creacion de CV, la redaccion de 
 
 `OPENAI_EXPERIENCE_MODEL_FAST` y `OPENAI_EXPERIENCE_MODEL_POLISH` permiten usar modelos distintos solo para el campo de experiencia. Si quedan vacios, el sistema usa `OPENAI_MODEL`. El formulario tambien cachea cada mejora en `localStorage` para evitar llamadas repetidas con el mismo texto y modo.
 
+Todos los endpoints que llaman a OpenAI tienen rate limit por IP en ventanas de 10 minutos (crear CV: 5, analizar oferta: 10, adaptar CV: 10, mejorar experiencia: 30, ciclo de revision: 20). Configura Upstash para que el limite se comparta entre instancias en produccion; sin Upstash se usa un limite en memoria por proceso. Las APIs rechazan bodies mayores a 200 KB y las llamadas a OpenAI tienen timeout de 60 s con 2 reintentos.
+
 ## Scripts
 
 ```bash

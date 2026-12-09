@@ -4,7 +4,7 @@ import { headers } from "next/headers";
 import { cvInputSchema, type CVData } from "@/lib/cv/schema";
 import { buildCvFromInput } from "@/lib/cv/transform";
 import { generateContentWithAi } from "@/lib/ai/generate-content";
-import { checkGenerationRateLimit } from "@/lib/rate-limit";
+import { checkRateLimit, getClientIdentifier } from "@/lib/rate-limit";
 
 type GenerateCvSuccess = {
   ok: true;
@@ -31,13 +31,10 @@ export async function generateCvContent(payload: unknown): Promise<GenerateCvRes
     };
   }
 
-  const headerStore = await headers();
-  const ip =
-    headerStore.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    headerStore.get("x-real-ip") ||
-    "local";
-
-  const rateLimit = await checkGenerationRateLimit(ip);
+  const rateLimit = await checkRateLimit(
+    "generate-cv",
+    getClientIdentifier(await headers()),
+  );
 
   if (!rateLimit.success) {
     return {

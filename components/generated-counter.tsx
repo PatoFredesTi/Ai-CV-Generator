@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 const STORAGE_KEY = "cv-generated-count";
-const BASE_COUNT = 128;
+const BASE_COUNT = 0;
 
 export function GeneratedCounter() {
   const [count, setCount] = useState(BASE_COUNT);

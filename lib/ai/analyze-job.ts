@@ -1,4 +1,4 @@
-import OpenAI from "openai";
+import { getOpenAIClient } from "@/lib/ai/client";
 import {
   type JobAnalysis,
   type JobOfferInput,
@@ -82,9 +82,7 @@ export async function analyzeJobOffer(input: JobOfferInput): Promise<JobAnalysis
     return jobAnalysisSchema.parse(demoAnalysis);
   }
 
-  const client = new OpenAI({
-    apiKey: process.env.OPENAI_API_KEY,
-  });
+  const client = getOpenAIClient();
 
   const completion = await client.chat.completions.create({
     model: process.env.OPENAI_MODEL ?? "gpt-4o-mini",

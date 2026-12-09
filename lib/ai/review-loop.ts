@@ -1,4 +1,4 @@
-import OpenAI from "openai";
+import { getOpenAIClient } from "@/lib/ai/client";
 import {
   adaptedCvSchema,
   type AdaptedCV,
@@ -549,9 +549,7 @@ export async function runReviewLoopStep(
     return demoRunReviewStep(request);
   }
 
-  const client = new OpenAI({
-    apiKey: process.env.OPENAI_API_KEY,
-  });
+  const client = getOpenAIClient();
 
   const completion = await client.chat.completions.create({
     model: process.env.OPENAI_MODEL ?? "gpt-4o-mini",

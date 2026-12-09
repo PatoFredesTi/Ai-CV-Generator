@@ -4,11 +4,22 @@ import { renderToStream } from "@react-pdf/renderer";
 import { CvPdfDocument } from "@/components/pdf/cv-pdf-document";
 import { adaptedCvSchema, adaptedCvToCvData } from "@/lib/cv/adapted-schema";
 import { cvDataSchema } from "@/lib/cv/schema";
+import {
+  type JsonBody,
+  payloadTooLargeResponse,
+  readJsonBody,
+} from "@/lib/api/read-json-body";
 
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
-  const body = await request.json().catch(() => null);
+  let body: JsonBody;
+  try {
+    body = await readJsonBody(request);
+  } catch {
+    return payloadTooLargeResponse();
+  }
+
   const parsed = cvDataSchema.safeParse(body);
   const parsedAdapted = adaptedCvSchema.safeParse(body);
 

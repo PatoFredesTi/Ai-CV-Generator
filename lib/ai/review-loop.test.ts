@@ -41,6 +41,7 @@ const cv: AdaptedCV = {
   ],
   certifications: [],
   languages: [],
+  extraSections: [],
   warnings: [],
 };
 
